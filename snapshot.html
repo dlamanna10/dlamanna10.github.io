@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot: what is a stream worth? | Dominic Lamanna</title>
+<meta name="description" content="Forecasting Spotify earnings per stream with ARIMA and Prophet.">
+<meta property="og:title" content="Snapshot: what is a stream worth? | Dominic Lamanna">
+<meta property="og:description" content="Forecasting Spotify earnings per stream with ARIMA and Prophet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dominiclamanna.com/snapshot.html">
+<meta property="og:image" content="https://dominiclamanna.com/images/hackuta-stage.webp">
+<link rel="canonical" href="https://dominiclamanna.com/snapshot.html">
+<link rel="icon" href="images/logo.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a href="index.html" class="brand"><img src="images/logo.webp" width="128" height="128" alt="Dominic Lamanna, home"></a>
+<nav aria-label="Main">
+<a href="index.html#work">Work</a>
+<a href="index.html#experience">Experience</a>
+<a href="index.html#about">About</a>
+<a href="resume.html">Resume</a>
+<a href="#contact" class="btn small">Contact</a>
+</nav>
+</div></header>
+<main id="main">
+<article><div class="wrap narrow">
+<h1>Snapshot: what is a stream worth?</h1>
+<p class="lede">A dashboard that turns an artist's DistroKid export into charts and forecasts, built and tested on my own streaming data.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Developer and analyst</dd></div><div><dt>Data</dt><dd>2020 to 2024 royalty exports</dd></div><div><dt>Tools</dt><dd>Python, Streamlit, pandas, statsmodels, Prophet</dd></div><div><dt>Links</dt><dd><a href="https://snapshotdl.streamlit.app/">Live app</a> &middot; <a href="https://github.com/dlamanna10/snapshot-sl">Code</a></dd></div></dl>
+<nav class="toc" aria-label="On this page"><a href="#s0">The question</a><a href="#s1">First model: ARIMA</a><a href="#s2">Second model: Prophet</a><a href="#s3">How accurate was it?</a></nav>
+<section id="s0"><h2>The question</h2><p class="actions"><a class="btn" href="https://snapshotdl.streamlit.app/">Try the live app</a></p><p>Independent artists get a spreadsheet of royalties but little sense of where their earnings are heading. I wanted to forecast average earnings per stream 12 months out.</p><figure class="wide"><img src="images/snapshot-app.webp" width="1100" height="377" alt="Snapshot welcome screen with file upload and a Load Sample Data button" loading="lazy"><figcaption>No DistroKid file? Choose Load Sample Data to explore streams, earnings, and platforms.</figcaption></figure></section><section id="s1"><h2>First model: ARIMA</h2><p>ARIMA assumes a stationary series. This one isn't, and the 12-month confidence interval came out very wide. The model did show that recent history carries a lot of weight (AR coefficient of 0.81).</p><figure class=""><img src="images/forecast-arima.webp" width="606" height="454" alt="ARIMA forecast with a wide confidence band" loading="lazy"><figcaption>ARIMA(1,0,1)</figcaption></figure></section><section id="s2"><h2>Second model: Prophet</h2><p>Prophet copes better with irregular data and produced much narrower intervals.</p><figure class=""><img src="images/forecast-prophet.webp" width="899" height="596" alt="Prophet forecast with a narrower confidence band" loading="lazy"><figcaption>Prophet</figcaption></figure></section><section id="s3"><h2>How accurate was it?</h2><p>In backtests, percentage error (MAPE) ranged from about 3% to 31% depending on the forecast window. It tended to be higher near a year out, but it did not rise steadily. I'd treat it as a directional guide, not a revenue promise. It was not tested on Apple Music data.</p></section><p class="next"><a href="global-terrorism.html">Next: Global Terrorism Analytics &rarr;</a></p></div></article>
+</main>
+<footer id="contact"><div class="wrap">
+<h2>Get in touch</h2>
+<p><a class="email" href="mailto:hello@dominiclamanna.com">hello@dominiclamanna.com</a></p>
+<p class="links"><a href="https://www.linkedin.com/in/dominic-lamanna/">LinkedIn</a> <a href="https://github.com/dlamanna10">GitHub</a></p>
+<p class="small-print">&copy; 2026 Dominic Lamanna</p>
+</div></footer>
+</body>
+</html>
